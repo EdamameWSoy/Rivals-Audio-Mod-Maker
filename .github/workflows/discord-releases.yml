@@ -29,7 +29,7 @@ jobs:
           jq -n \
             --arg content "<@&$ROLE_ID>" \
             --arg role_id "$ROLE_ID" \
-            --arg title "🚀 ${REPO_NAME#*/} — $RELEASE_NAME" \
+            --arg title "${REPO_NAME#*/} — $RELEASE_NAME" \
             --arg url "$RELEASE_URL" \
             --arg desc "$DESCRIPTION" \
             '{
