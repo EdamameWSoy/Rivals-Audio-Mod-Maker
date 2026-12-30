@@ -6,7 +6,8 @@ https://discord.gg/AEGtSHVug
 
 ## Features
 
-- Ability SFX and voice lines, for in-game and lobby audio, with skin selection
+- Support for all in-game audio files including streamed assets
+- Hero and skin selection for voice lines and skin sfx
 - English, Chinese and Japanese voice lines
 - Filter tracks by name or length (`>10`, `5-15` seconds)
 - Play the original or your replacement, or autoplay through tracks
