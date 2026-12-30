@@ -1,0 +1,69 @@
+name: Sync GitHub Issues to Discord Forum
+on:
+  issues:
+    types: [opened, closed]
+
+permissions:
+  issues: write
+
+jobs:
+  handle-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Forum Post on Open
+        if: github.event.action == 'opened'
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_ISSUES_WEBHOOK }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          MOD_TAG_ID: "1587418348977786890"
+          OPEN_TAG_ID: "1587443245267427328"
+        run: |
+          CONTENT=$(printf "**Opened by %s**\n%s\n───\n%s" "$ISSUE_AUTHOR" "$ISSUE_URL" "$ISSUE_BODY")
+
+          RESPONSE=$(jq -n \
+            --arg title "$ISSUE_TITLE" \
+            --arg content "$CONTENT" \
+            --arg mod_tag "$MOD_TAG_ID" \
+            --arg open_tag "$OPEN_TAG_ID" \
+            '{thread_name: $title, applied_tags: [$mod_tag, $open_tag], content: ($content | .[0:1900])}' | \
+            curl -s -H "Content-Type: application/json" -d @- "${WEBHOOK_URL}?wait=true")
+
+          THREAD_ID=$(echo "$RESPONSE" | jq -r '.channel_id // .id')
+          
+          NEW_BODY="${ISSUE_BODY}
+
+          <!-- discord_thread_id:${THREAD_ID} -->"
+          gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --body "$NEW_BODY"
+
+      - name: Close and Lock Forum Post
+        if: github.event.action == 'closed'
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_ISSUES_WEBHOOK }}
+          BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          MOD_TAG_ID: "1587418348977786890"
+          CLOSED_TAG_ID: "1587443263999320298"
+        run: |
+          THREAD_ID=$(echo "$ISSUE_BODY" | grep -oP '(?<=discord_thread_id:)[0-9]+' | head -n 1)
+          if [ -n "$THREAD_ID" ]; then
+            jq -n '{content: "✅ **This issue has been closed on GitHub.**"}' | \
+              curl -s -H "Content-Type: application/json" -d @- "${WEBHOOK_URL}?thread_id=${THREAD_ID}"
+
+            DISCORD_BASE="https://discord.com"
+            API_PATH="/api/v10/channels/${THREAD_ID}"
+            PATCH_BODY=$(jq -n \
+              --arg mod_tag "$MOD_TAG_ID" \
+              --arg closed_tag "$CLOSED_TAG_ID" \
+              '{archived: true, locked: true, applied_tags: [$mod_tag, $closed_tag]}')
+
+            curl -s -X PATCH "${DISCORD_BASE}${API_PATH}" \
+              -H "Authorization: Bot ${BOT_TOKEN}" \
+              -H "Content-Type: application/json" \
+              -d "$PATCH_BODY"
+          fi
