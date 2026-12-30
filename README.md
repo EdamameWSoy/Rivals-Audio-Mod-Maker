@@ -4,29 +4,48 @@ Make ability SFX and voice line mods for Marvel Rivals. You can also play and ex
 
 https://discord.gg/AEGtSHVug
 
-## Build from source
+## Features
 
-Needs Windows with .NET Framework 4 (included in Windows 10 and 11). No other SDK is needed.
+- Ability SFX and voice lines, for in-game and lobby audio, with skin selection
+- English, Chinese and Japanese voice lines
+- Filter tracks by name or length (`>10`, `5-15` seconds)
+- Play the original or your replacement, or autoplay through tracks
+- Drag and drop or pick WAV, MP3, OGG, M4A or FLAC files
+- Adjust the volume of your replacements in Settings
+- Export original audio as WAV, MP3, OGG, FLAC or M4A
+- Build a mod and optionally install it straight to `~mods`
+- Reads audio directly from the game files, so no extraction step is needed
+- Auto Updater (Only in GitHub version)
 
-1. Run `files\BuildApp.bat`. This creates `AudioModMaker.exe` in the top folder.
-2. To make a single-exe release instead, run `files\MakeRelease.bat`. The zip appears in the top folder.
+## Requirements
 
-## Tools you need (not included)
-
-- [Audiokinetic Wwise](https://www.audiokinetic.com), with Windows platform support
-- [ffmpeg](https://ffmpeg.org) (`winget install Gyan.FFmpeg`)
-- [vgmstream-cli](https://vgmstream.org), for previews and exporting
-- [retoc-rivals-cli and repak-gui](https://github.com/natimerry/repak-rivals/releases), to extract game audio and pack mods
+- Windows 10 or 11
+- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [Repak-gui](https://github.com/natimerry/repak-rivals) (optional, for use when normal methods don't work)
 
 ## Use
 
-1. Run `AudioModMaker.exe`, open **Settings**, set your tool paths and game Paks folder, then **Save**.
-2. Click **Extract game audio**.
-3. Pick **Ability SFX** or **Voice lines**, then a hero.
-4. Drag your audio file onto a track.
-5. Name the mod, click **Build mod**, and drag the folder it makes into repak-gui.
+1. Run `AudioModMaker.exe` and open **Settings**. Click **Auto-detect**, check the game Paks folder and AES key, then **Save**.
+2. Pick **Ability SFX** or **Voice lines**, **In game** or **Lobby**, then a hero.
+3. Select a track, then drag your audio file onto it or click **Assign file...**.
+4. Enter a mod name, tick **Install to ~mods** if you want, and click **Build mod**.
 
-Voice lines are English (US) only. `UpdateVoicelines.bat` adds lines for new heroes from FModel `.json` exports.
+If the app can't pack the mod itself, it creates a folder for you to drag into repak-gui.
+
+`UpdateVoicelines.bat` adds lines for new heroes from FModel `.json` exports.
+
+## Build from source
+
+Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and .NET Framework 4 (included in Windows).
+
+1. Run `files\BuildApp.bat`. This creates `AudioModMaker.exe` in the top folder.
+2. Put these tools in a `Tools` folder next to the app:
+   - [ffmpeg](https://ffmpeg.org)
+   - [vgmstream-cli](https://vgmstream.org)
+   - [XzoundWave](https://github.com/X-zant/XzoundWave-Rivals-Sound-Toolkit/)
+   - [repak](https://github.com/natimerry/repak-rivals/releases): `repak.exe` in `Tools\repak-direct`, or use repak-gui instead
+
+To make single-exe releases, run `files\MakeRelease.bat`. The GitHub and Nexus editions appear in the `release` folder, with the contents of `Tools` built into each exe.
 
 ## License
 
