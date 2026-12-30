@@ -28,6 +28,7 @@ https://discord.gg/AEGtSHVug
 - Windows 10 or 11
 - [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Repak-gui](https://github.com/natimerry/repak-rivals) (optional, for use when normal methods don't work)
+- 
 
 ## Use
 
@@ -52,6 +53,16 @@ Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and .
    - [repak](https://github.com/natimerry/repak-rivals/releases): `repak.exe` in `Tools\repak-direct`, or use repak-gui instead
 
 To make single-exe releases, run `files\MakeRelease.bat`. The GitHub and Nexus editions appear in the `release` folder, with the contents of `Tools` built into each exe.
+
+## Running on Linux (Fedora / Steam Deck)
+
+While **Audio Mod Maker** is built for Windows, it runs on Linux via **Bottles** (Wine):
+
+1. **Install Bottles & Flatseal:** Install both **Bottles** and **Flatseal** from your distro's software store (Flathub).
+2. **Download .NET 10:** Download the **Windows x64 .NET 10.0 Desktop Runtime** installer (`.exe`) from [Microsoft's .NET 10 download page](https://microsoft.com).
+3. **Create a Bottle:** Open **Bottles**, create a new bottle using the **Application** preset, click **Run Executable...**, and install the `.NET 10` runtime `.exe`.
+4. **Grant Folder Access:** Open **Flatseal**, select **Bottles**, scroll to **Filesystem**, and enable **All user files** (or add your `MarvelRivals` game directory) so the app can read your game files.
+5. **Run the App:** In Bottles, click **Run Executable...**, select `AudioModMaker.exe`, open **Settings**, and point it to your `MarvelRivals/MarvelGame/Marvel/Content/Paks` folder (accessible via the `Z:\` drive in the file picker).
 
 ## License
 
