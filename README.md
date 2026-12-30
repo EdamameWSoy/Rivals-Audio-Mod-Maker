@@ -2,7 +2,7 @@
 
 Make ability SFX and voice line mods for Marvel Rivals. You can also play and export the game's audio.
 
-Unofficial fan tool, not affiliated with NetEase or Marvel. Mods are against Marvel Rivals' Terms of Use, so use them at your own risk.
+https://discord.gg/AEGtSHVug
 
 ## Build from source
 
