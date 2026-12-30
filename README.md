@@ -1,6 +1,6 @@
 # Audio Mod Maker
 
-Make ability SFX and voice line mods for Marvel Rivals. You can also play and export the game's audio.
+Make audio mods for marvel rivals super easily! Drag and drop support, Batch import and file detection, pak file to project conversion, and more!
 
 https://discord.gg/AEGtSHVug
 
