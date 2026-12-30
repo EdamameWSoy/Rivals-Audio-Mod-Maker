@@ -15,7 +15,12 @@ https://discord.gg/AEGtSHVug
 - Export original audio as WAV, MP3, OGG, FLAC or M4A
 - Build a mod and optionally install it straight to `~mods`
 - Reads audio directly from the game files, so no extraction step is needed
-- Auto Updater (Only in GitHub version)
+- Auto updater (Only in GitHub version)
+- Audio trimmer
+- Dynamic volume matcher
+- Project saving and importing
+- Favorite audios
+- Themes
 
 ## Requirements
 
