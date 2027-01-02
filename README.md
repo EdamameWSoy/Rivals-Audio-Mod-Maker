@@ -32,10 +32,11 @@ https://discord.gg/AEGtSHVug
 
 ## Use
 
-1. Run `AudioModMaker.exe` and open **Settings**. Click **Auto-detect**, check the game Paks folder and AES key, then **Save**.
-2. Pick **Ability SFX** or **Voice lines**, **In game** or **Lobby**, then a hero.
-3. Select a track, then drag your audio file onto it or click **Assign file...**.
-4. Enter a mod name, tick **Install to ~mods** if you want, and click **Build mod**.
+1. Download the exe from [releases](https://github.com/EdamameWSoy/Rivals-Audio-Mod-Maker/releases) and put it in its own folder.
+2. Run `AudioModMaker.exe` and open **Settings**. Click **Auto-detect**, check the game Paks folder and AES key, then **Save**.
+3. Pick **Ability SFX** or **Voice lines**, **In game** or **Lobby**, then a hero.
+4. Select a track, then drag your audio file onto it or click **Assign file...**.
+5. Enter a mod name, tick **Install to ~mods** if you want, and click **Build mod**.
 
 If the app can't pack the mod itself, it creates a folder for you to drag into repak-gui.
 
@@ -45,8 +46,9 @@ If the app can't pack the mod itself, it creates a folder for you to drag into r
 
 Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and .NET Framework 4 (included in Windows).
 
-1. Run `files\BuildApp.bat`. This creates `AudioModMaker.exe` in the top folder.
-2. Put these tools in a `Tools` folder next to the app:
+1.Download the latest 
+2. Run `files\BuildApp.bat`. This creates `AudioModMaker.exe` in the top folder.
+3. Put these tools in a `Tools` folder next to the app:
    - [ffmpeg](https://ffmpeg.org)
    - [vgmstream-cli](https://vgmstream.org)
    - [XzoundWave](https://github.com/X-zant/XzoundWave-Rivals-Sound-Toolkit/)
